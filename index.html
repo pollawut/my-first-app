@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello! 👋</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Noto Sans Thai", "Sarabun", "Prompt", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 25%, #fbc2eb 50%, #a18cd1 75%, #84fab0 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      text-align: center;
+      padding: 24px;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 640px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 12vw, 6rem);
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      margin-bottom: 1.5rem;
+    }
+
+    #quote {
+      font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+      line-height: 1.6;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 16px;
+      padding: 20px 24px;
+      min-height: 4.5em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    #quote.fade-out {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hello! 👋</h1>
+    <p id="quote"></p>
+  </div>
+
+  <script>
+    const quotes = [
+      "วันนี้คุณเก่งกว่าเมื่อวานแล้ว 💪",
+      "ธุรกิจที่ดี เริ่มจากก้าวเล็ก ๆ แบบนี้แหละ",
+      "คุณเพิ่งสั่งงาน AI สำเร็จเป็นครั้งแรก!",
+      "ระบบใหญ่ ๆ ทุกตัว ก็เริ่มจากไฟล์เดียวแบบนี้",
+      "เหนื่อยก็พักได้ แต่อย่าหยุด — เจ้าของกิจการอย่างคุณทำได้ ☕"
+    ];
+
+    const quoteEl = document.getElementById("quote");
+    let index = 0;
+
+    quoteEl.textContent = quotes[index];
+
+    setInterval(() => {
+      quoteEl.classList.add("fade-out");
+      setTimeout(() => {
+        index = (index + 1) % quotes.length;
+        quoteEl.textContent = quotes[index];
+        quoteEl.classList.remove("fade-out");
+      }, 600);
+    }, 3000);
+  </script>
+</body>
+</html>
